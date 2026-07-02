@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism Support Chatbot Demo</title>
+    <style>
+        :root {
+            --color-primary: #4A90E2;
+            --color-secondary: #7B68EE;
+            --color-success: #50C878;
+            --color-warning: #FFB347;
+            --color-danger: #FF6B6B;
+            --color-bg: #F5F7FA;
+            --color-surface: #FFFFFF;
+            --color-text: #2C3E50;
+            --color-text-light: #7F8C8D;
+            --color-border: #E0E6ED;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--color-surface);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            height: 700px;
+        }
+
+        .chat-section {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .chat-header {
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .workflow-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .workflow-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .workflow-step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 8px;
+        }
+
+        .step-description {
+            color: var(--color-text-light);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .step-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .feature-tag {
+            background: #F0F4FF;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .workflow-arrow {
+            text-align: center;
+            color: #667eea;
+            font-size: 24px;
+            margin: -10px 0;
+        }
+
+        .processing-indicator {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(103, 126, 234, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+            margin-top: 8px;
+        }
+
+        .processing-indicator.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(103, 126, 234, 0.3);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .intent-analysis {
+            background: #F8F9FA;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+
+        .intent-label {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-header-info h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .chat-header-info p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: var(--color-bg);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .message-content {
+            max-width: 70%;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .message.bot .message-bubble {
+            background: white;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .message.user .message-bubble {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .emotion-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        .emotion-happy { background: #D4EDDA; color: #155724; }
+        .emotion-sad { background: #D1ECF1; color: #0C5460; }
+        .emotion-anxious { background: #FFF3CD; color: #856404; }
+        .emotion-angry { background: #F8D7DA; color: #721C24; }
+        .emotion-calm { background: #D4EDDA; color: #155724; }
+        .emotion-neutral { background: #E2E3E5; color: #383D41; }
+
+        .chat-input-area {
+            padding: 20px 25px;
+            background: white;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: 25px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        #userInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-send:active {
+            transform: scale(0.95);
+        }
+
+        .recommendations-panel {
+            padding: 25px;
+            background: var(--color-bg);
+            overflow-y: auto;
+        }
+
+        .recommendations-panel h3 {
+            margin-bottom: 20px;
+            color: var(--color-text);
+            font-size: 18px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .rec-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .rec-music { background: #E3F2FD; color: #1565C0; }
+        .rec-book { background: #FFF3E0; color: #E65100; }
+        .rec-game { background: #F3E5F5; color: #6A1B9A; }
+        .rec-activity { background: #E8F5E9; color: #2E7D32; }
+
+        .rec-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--color-text);
+            font-size: 14px;
+        }
+
+        .rec-description {
+            font-size: 12px;
+            color: var(--color-text-light);
+            line-height: 1.4;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .recommendations-panel {
+                border-top: 1px solid var(--color-border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chat-section">
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="avatar">🤖</div>
+                    <div class="chat-header-info">
+                        <h2>Autism Support Bot</h2>
+                        <p>I'm here to understand and help you!</p>
+                    </div>
+                </div>
+                <button class="workflow-btn" id="workflowBtn">📊 View Workflow</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hi there! I'm here to listen and help. How are you feeling today? 😊
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="userInput" placeholder="Type your message here..." autocomplete="off">
+                    <button class="btn-send" id="sendBtn">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommendations-panel">
+            <h3>✨ Recommendations</h3>
+            <div id="recommendationsContainer"></div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="messageCount">0</span>
+                    <span class="stat-label">Messages</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="emotionCount">-</span>
+                    <span class="stat-label">Mood</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workflow Modal -->
+    <div class="modal" id="workflowModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔄 AI Chatbot Workflow Architecture</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">👤 User Interaction (Input Layer)</div>
+                        <div class="step-description">
+                            Child interacts with the chatbot via web application through text or voice input.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">🎨 Child-friendly UI</span>
+                            <span class="feature-tag">💬 Text Input</span>
+                            <span class="feature-tag">🎤 Voice Support</span>
+                            <span class="feature-tag">😊 Engaging Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">⬇️</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">🧠 Data Processing (AI Layer)</div>
+                        <div class="step-description">
+                            Input is sent to the backend server where NLP engine processes the message, detects user intent, emotional tone, and behavioral patterns.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">🔍 NLP Processing</span>
+                            <span class="feature-tag">💡 Intent Detection</span>
+                            <span class="feature-tag">😢 Emotion Analysis</span>
+                            <span class="feature-tag">📊 Pattern Recognition</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">⬇️</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">🎯 Decision Making (Recommendation Engine)</div>
+                        <div class="step-description">
+                            System analyzes preferences and mood using stored data to suggest personalized healing activities.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">🎵 Music Playlists</span>
+                            <span class="feature-tag">📚 Books & Stories</span>
+                            <span class="feature-tag">🎮 Games & Activities</span>
+                            <span class="feature-tag">⚽ Offline Engagement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">⬇️</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">💬 Output Generation (Response Layer)</div>
+                        <div class="step-description">
+                            The chatbot replies with empathetic, adaptive responses and provides links or suggestions to relevant platforms.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">❤️ Empathetic Responses</span>
+                            <span class="feature-tag">🔗 Platform Links</span>
+                            <span class="feature-tag">📱 App Integration</span>
+                            <span class="feature-tag">✨ Personalized Suggestions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">⬇️</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">📈 Feedback & Learning (Improvement Layer)</div>
+                        <div class="step-description">
+                            System stores interaction data securely and uses Machine Learning algorithms to improve response accuracy and personalization over time.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">💾 Data Storage</span>
+                            <span class="feature-tag">🤖 ML Improvement</span>
+                            <span class="feature-tag">📊 Pattern Learning</span>
+                            <span class="feature-tag">🔄 Continuous Adaptation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">⬇️</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">🔒 Data Storage & Security</div>
+                        <div class="step-description">
+                            User profiles, preferences, and logs are stored in Firebase/MongoDB with strict privacy and encryption policies to ensure child safety.
+                        </div>
+                        <div class="step-features">
+                            <span class="feature-tag">🔐 Encryption</span>
+                            <span class="feature-tag">🛡️ Privacy Protection</span>
+                            <span class="feature-tag">👶 Child Safety</span>
+                            <span class="feature-tag">☁️ Cloud Storage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ EMOTION DETECTION ENGINE ============
+        const emotionKeywords = {
+            happy: ['happy', 'joy', 'excited', 'great', 'wonderful', 'awesome', 'love', 'fun', 'good', 'smile', 'laugh', 'yay'],
+            sad: ['sad', 'unhappy', 'cry', 'upset', 'depressed', 'down', 'lonely', 'miss', 'hurt', 'bad'],
+            anxious: ['anxious', 'worried', 'nervous', 'scared', 'afraid', 'stress', 'panic', 'fear', 'overwhelmed'],
+            angry: ['angry', 'mad', 'annoyed', 'frustrated', 'irritated', 'hate', 'furious'],
+            calm: ['calm', 'peaceful', 'relaxed', 'quiet', 'serene', 'okay', 'fine', 'alright']
+        };
+
+        function detectEmotion(text) {
+            const lowerText = text.toLowerCase();
+            const emotionScores = {};
+            
+            for (const [emotion, keywords] of Object.entries(emotionKeywords)) {
+                emotionScores[emotion] = 0;
+                keywords.forEach(keyword => {
+                    if (lowerText.includes(keyword)) {
+                        emotionScores[emotion]++;
+                    }
+                });
+            }
+            
+            const detectedEmotion = Object.keys(emotionScores).reduce((a, b) => 
+                emotionScores[a] > emotionScores[b] ? a : b
+            );
+            
+            return emotionScores[detectedEmotion] > 0 ? detectedEmotion : 'neutral';
+        }
+
+        // ============ RECOMMENDATIONS DATABASE ============
+        const recommendationsDB = {
+            happy: [
+                { category: 'music', title: 'Happy Playlist', description: 'Upbeat songs to keep your mood high!', url: '#' },
+                { category: 'game', title: 'Fun Drawing Game', description: 'Express your creativity with colors!', url: '#' },
+                { category: 'activity', title: 'Play Outside', description: 'Go play with friends or family!', url: '#' }
+            ],
+            sad: [
+                { category: 'music', title: 'Calming Music', description: 'Soothing melodies to comfort you', url: '#' },
+                { category: 'book', title: 'Feel-Good Story', description: 'A heartwarming story to lift your spirits', url: '#' },
+                { category: 'activity', title: 'Talk to Someone', description: 'Share your feelings with a loved one', url: '#' }
+            ],
+            anxious: [
+                { category: 'music', title: 'Relaxing Sounds', description: 'Nature sounds and peaceful music', url: '#' },
+                { category: 'activity', title: 'Breathing Exercise', description: 'Take deep breaths: in for 4, hold for 4, out for 4', url: '#' },
+                { category: 'game', title: 'Calm Puzzle Game', description: 'Focus your mind with gentle puzzles', url: '#' }
+            ],
+            angry: [
+                { category: 'activity', title: 'Physical Activity', description: 'Go for a walk or do some exercise', url: '#' },
+                { category: 'music', title: 'Release Playlist', description: 'Music to help you let it out', url: '#' },
+                { category: 'activity', title: 'Express Yourself', description: 'Draw or write about your feelings', url: '#' }
+            ],
+            calm: [
+                { category: 'book', title: 'Peaceful Reading', description: 'A gentle story for quiet time', url: '#' },
+                { category: 'music', title: 'Ambient Music', description: 'Background sounds for relaxation', url: '#' },
+                { category: 'activity', title: 'Meditation', description: 'Simple mindfulness exercises', url: '#' }
+            ],
+            neutral: [
+                { category: 'game', title: 'Fun Learning Game', description: 'Educational and entertaining!', url: '#' },
+                { category: 'book', title: 'Adventure Story', description: 'An exciting tale to explore', url: '#' },
+                { category: 'activity', title: 'Creative Time', description: 'Try something new and creative!', url: '#' }
+            ]
+        };
+
+        // ============ RESPONSE GENERATION ============
+        const responses = {
+            happy: [
+                "That's wonderful! I'm so happy to hear you're feeling great! 😊",
+                "Your happiness makes me happy too! Keep spreading those good vibes! ✨",
+                "Amazing! Want to try something fun to keep that smile going?"
+            ],
+            sad: [
+                "I'm sorry you're feeling sad. It's okay to feel this way. I'm here for you. 💙",
+                "Your feelings are valid. Would you like to talk more about it?",
+                "Sometimes it helps to do something calming. Let me suggest some activities."
+            ],
+            anxious: [
+                "I understand you're feeling worried. Let's take it one step at a time. 🌟",
+                "It's okay to feel anxious. Would some calming activities help?",
+                "Take a deep breath with me. You're safe, and I'm here to help."
+            ],
+            angry: [
+                "I can sense you're frustrated. Your feelings matter. 💪",
+                "It's okay to feel angry. Let's find a healthy way to express it.",
+                "Would you like to try an activity to help release those feelings?"
+            ],
+            calm: [
+                "It's great that you're feeling calm and peaceful. 🌸",
+                "That sounds like a good state of mind. What would you like to do?",
+                "Peaceful moments are precious. Let's keep that going!"
+            ],
+            neutral: [
+                "I'm listening. Tell me more about what's on your mind.",
+                "Thank you for sharing. How can I help you today?",
+                "I'm here to support you. What would you like to do?"
+            ]
+        };
+
+        function generateResponse(emotion) {
+            const emotionResponses = responses[emotion] || responses.neutral;
+            return emotionResponses[Math.floor(Math.random() * emotionResponses.length)];
+        }
+
+        // ============ UI MANAGEMENT ============
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const recommendationsContainer = document.getElementById('recommendationsContainer');
+        const messageCountEl = document.getElementById('messageCount');
+        const emotionCountEl = document.getElementById('emotionCount');
+
+        let messageCount = 0;
+        let lastEmotion = '-';
+
+        function addMessage(text, isUser, emotion = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${isUser ? '👤' : '🤖'}</div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        ${text}
+                    </div>
+                    ${emotion ? `<span class="emotion-tag emotion-${emotion}">${emotion}</span>` : ''}
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function displayRecommendations(emotion) {
+            const recs = recommendationsDB[emotion] || recommendationsDB.neutral;
+            recommendationsContainer.innerHTML = '';
+            
+            recs.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'recommendation-card';
+                card.innerHTML = `
+                    <div class="rec-category rec-${rec.category}">${rec.category}</div>
+                    <div class="rec-title">${rec.title}</div>
+                    <div class="rec-description">${rec.description}</div>
+                `;
+                card.onclick = () => {
+                    addMessage(`Great choice! "${rec.title}" is perfect for you right now! 🎯`, false);
+                };
+                recommendationsContainer.appendChild(card);
+            });
+        }
+
+        function detectIntent(text) {
+            const lowerText = text.toLowerCase();
+            if (lowerText.includes('help') || lowerText.includes('support')) return 'seeking_help';
+            if (lowerText.includes('play') || lowerText.includes('game')) return 'wants_activity';
+            if (lowerText.includes('music') || lowerText.includes('song')) return 'wants_music';
+            if (lowerText.includes('read') || lowerText.includes('book') || lowerText.includes('story')) return 'wants_reading';
+            if (lowerText.includes('talk') || lowerText.includes('chat')) return 'conversation';
+            return 'general_interaction';
+        }
+
+        function processMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Add user message
+            addMessage(text, true);
+            messageCount++;
+            messageCountEl.textContent = messageCount;
+            userInput.value = '';
+
+            // Show processing indicator
+            const processingDiv = document.createElement('div');
+            processingDiv.className = 'processing-indicator active';
+            processingDiv.innerHTML = '<div class="spinner"></div><span>AI Processing...</span>';
+            chatMessages.appendChild(processingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate AI Processing Pipeline
+            setTimeout(() => {
+                // Step 1: Intent Detection
+                const intent = detectIntent(text);
+                
+                // Step 2: Emotion Detection
+                const emotion = detectEmotion(text);
+                lastEmotion = emotion;
+                emotionCountEl.textContent = emotion;
+                
+                // Remove processing indicator
+                processingDiv.remove();
+                
+                // Step 3: Generate Response with Intent Context
+                const response = generateResponse(emotion);
+                
+                // Add bot response with analysis
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot';
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">${response}</div>
+                        <span class="emotion-tag emotion-${emotion}">${emotion}</span>
+                        <div class="intent-analysis">
+                            <span class="intent-label">AI Analysis:</span> Intent: ${intent.replace('_', ' ')} | Emotion: ${emotion}
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Step 4: Update Recommendations
+                displayRecommendations(emotion);
+            }, 1200);
+        }
+
+        // Modal Controls
+        const workflowModal = document.getElementById('workflowModal');
+        const workflowBtn = document.getElementById('workflowBtn');
+        const closeModal = document.getElementById('closeModal');
+
+        workflowBtn.addEventListener('click', () => {
+            workflowModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            workflowModal.classList.remove('active');
+        });
+
+        workflowModal.addEventListener('click', (e) => {
+            if (e.target === workflowModal) {
+                workflowModal.classList.remove('active');
+            }
+        });
+
+        // Event listeners
+        sendBtn.addEventListener('click', processMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') processMessage();
+        });
+
+        // Initialize with default recommendations
+        displayRecommendations('neutral');
+    </script>
+</body>
+</html>
+

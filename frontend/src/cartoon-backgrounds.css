@@ -1,0 +1,392 @@
+/* ===== CARTOON BACKGROUND STYLES WITH LIGHT COLORS ===== */
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  50% { transform: translateX(10px) rotate(2deg); }
+}
+
+/* Spin 360 */
+@keyframes spin-360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Home Page Background - Light Pastel Playful */
+.home-bg {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fdf2f8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-bg::before {
+  content: '🎨 🎪 🎭 🌈 🎨 🎪 🎭 🌈 🎨 🎪 🎭 🌈';
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.25;
+  letter-spacing: 60px;
+  animation: sway 6s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.home-bg::after {
+  content: '⭐ 🌟 ✨ 🎉 ⭐ 🌟 ✨ 🎉 ⭐ 🌟 ✨ 🎉';
+  position: absolute;
+  bottom: 5%;
+  right: 0;
+  width: 100%;
+  font-size: 45px;
+  opacity: 0.22;
+  letter-spacing: 55px;
+  animation: sway 7s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Child Login Background - Light Cheerful */
+.child-login-bg {
+  background: linear-gradient(135deg, #e0f2fe 0%, #fdf2f8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.child-login-bg::before {
+  content: '🎨 🎪 🎭 🎉 🎊 🎈 🎀 🎁';
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  font-size: 55px;
+  opacity: 0.28;
+  letter-spacing: 70px;
+  animation: sway 5s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.child-login-bg::after {
+  content: '⭐ 🌟 ✨ 💫 🌠 ⭐ 🌟 ✨';
+  position: absolute;
+  bottom: 8%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.26;
+  letter-spacing: 65px;
+  animation: sway 6s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Parent Login Background - Light Calm & Organized */
+.parent-login-bg {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.parent-login-bg::before {
+  content: '💚 📚 🏠 👨‍👩‍👧 💡 📊 💚 📚 🏠';
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.24;
+  letter-spacing: 70px;
+  animation: float-slow 7s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.parent-login-bg::after {
+  content: '🌿 🌱 🍃 🌺 🌸 🌿 🌱 🍃';
+  position: absolute;
+  bottom: 10%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.22;
+  letter-spacing: 70px;
+  animation: float 8s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Child Register Background - Light Fun & Adventurous */
+.child-register-bg {
+  background: linear-gradient(135deg, #fdf2f8 0%, #f0fdf4 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.child-register-bg::before {
+  content: '🎉 🎊 🎈 🎀 🎁 🌈 🎉 🎊';
+  position: absolute;
+  top: 15%;
+  left: 0;
+  width: 100%;
+  font-size: 55px;
+  opacity: 0.26;
+  letter-spacing: 75px;
+  animation: bounce-slow 5s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.child-register-bg::after {
+  content: '🌈 🎨 🎭 🎪 🎯 🎲 🌈 🎨';
+  position: absolute;
+  bottom: 15%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.24;
+  letter-spacing: 65px;
+  animation: float-slow 7s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Parent Register Background - Light Professional & Welcoming */
+.parent-register-bg {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.parent-register-bg::before {
+  content: '👨‍👩‍👧 💼 📚 💡 🎯 ⭐ 👨‍👩‍👧 💼';
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.24;
+  letter-spacing: 70px;
+  animation: float 8s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.parent-register-bg::after {
+  content: '💡 🎯 🌟 💚 📊 🏆 💡 🎯';
+  position: absolute;
+  bottom: 12%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.22;
+  letter-spacing: 70px;
+  animation: sway 6s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Chat Page Background - Light Magical & Calming */
+.chat-bg {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fdf2f8 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.chat-bg::before {
+  content: '🎨 🎭 🌈 ✨ 💫 🎪 🎨 🎭 🌈 ✨';
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.20;
+  letter-spacing: 60px;
+  animation: float 8s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.chat-bg::after {
+  content: '⭐ 🌟 💫 🎉 🎊 ⭐ 🌟 💫 🎉 🎊';
+  position: absolute;
+  bottom: 3%;
+  right: 0;
+  width: 100%;
+  font-size: 45px;
+  opacity: 0.18;
+  letter-spacing: 55px;
+  animation: float-slow 10s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Admin Dashboard Background - Light Professional & Modern */
+.admin-bg {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #f0f9ff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-bg::before {
+  content: '📊 📈 💻 🔐 ✅ 🎯 📊 📈 💻';
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.20;
+  letter-spacing: 70px;
+  animation: float 8s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.admin-bg::after {
+  content: '🔐 ✅ 🎯 💡 🛡️ ⚙️ 🔐 ✅';
+  position: absolute;
+  bottom: 8%;
+  right: 0;
+  width: 100%;
+  font-size: 45px;
+  opacity: 0.18;
+  letter-spacing: 65px;
+  animation: sway 7s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Guardian Dashboard Background */
+.guardian-bg {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 50%, #f0f9ff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.guardian-bg::before {
+  content: '👨‍👧 📚 💚 🌟 ❤️ 🎨 👨‍👧 📚';
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.24;
+  letter-spacing: 70px;
+  animation: float-slow 8s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.guardian-bg::after {
+  content: '🌟 ❤️ 🎨 💫 🌈 🏆 🌟 ❤️';
+  position: absolute;
+  bottom: 10%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.22;
+  letter-spacing: 70px;
+  animation: bounce-slow 6s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Admin Login Background */
+.admin-login-bg {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-login-bg::before {
+  content: '🔐 👨‍💼 📋 🎯 💼 📊 🔐 👨‍💼';
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.24;
+  letter-spacing: 70px;
+  animation: float 8s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.admin-login-bg::after {
+  content: '⚙️ 🛡️ ✨ 💡 ✅ 🎯 ⚙️ 🛡️';
+  position: absolute;
+  bottom: 12%;
+  right: 0;
+  width: 100%;
+  font-size: 50px;
+  opacity: 0.20;
+  letter-spacing: 70px;
+  animation: sway 7s ease-in-out infinite reverse;
+  white-space: nowrap;
+}
+
+/* Floating Decorative Elements with 3D Effects */
+.floating-element {
+  position: absolute;
+  font-size: 80px;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Prevent background pseudo-elements from blocking inputs or clicks */
+[class*="-bg"]::before,
+[class*="-bg"]::after {
+  pointer-events: none;
+}
+
+.floating-element:nth-child(1) { 
+  top: 10%; 
+  left: 5%; 
+  animation-delay: 0s;
+  animation-name: float;
+}
+
+.floating-element:nth-child(2) { 
+  top: 20%; 
+  right: 8%; 
+  animation-delay: 1s; 
+  animation-direction: reverse;
+  animation-name: float-slow;
+}
+
+.floating-element:nth-child(3) { 
+  bottom: 15%; 
+  left: 10%; 
+  animation-delay: 2s;
+  animation-name: bounce-slow;
+}
+
+.floating-element:nth-child(4) { 
+  bottom: 20%; 
+  right: 5%; 
+  animation-delay: 3s; 
+  animation-direction: reverse;
+  animation-name: float;
+}
+
+/* Responsive Background Adjustments */
+@media (max-width: 768px) {
+  .home-bg::before,
+  .home-bg::after {
+    font-size: 35px;
+    letter-spacing: 40px;
+  }
+
+  .chat-bg::before,
+  .chat-bg::after {
+    font-size: 35px;
+    letter-spacing: 40px;
+  }
+
+  [class*="-bg"]::before,
+  [class*="-bg"]::after {
+    font-size: 30px !important;
+    letter-spacing: 35px !important;
+  }
+}
